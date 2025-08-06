@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title id="product-title">Loading…</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header>…</header>
+
+<main id="product">
+  <!-- контент будет вставлен JS -->
+</main>
+
+<script>
+/* 1. Получаем id из адресной строки: ?id=myapp-pro */
+const params = new URLSearchParams(location.search);
+const id = params.get('id');
+
+/* 2. Загружаем JSON с товарами */
+fetch('../data/products.json')
+  .then(r => r.json())
+  .then(list => {
+    const p = list.find(item => item.id === id);
+    if (!p) { document.body.innerHTML = '<h1>Товар не найден</h1>'; return; }
+
+    /* 3. Вставляем HTML */
+    document.getElementById('product-title').textContent = p.name;
+    document.getElementById('product').innerHTML = `
+      <section class="hero">
+        <img src="${p.hero}" alt="${p.name}">
+        <div class="info">
+          <h1>${p.name}</h1>
+          <p class="tagline">${p.short}</p>
+          <p class="price">${p.price} ₽</p>
+          <button class="buy-btn" data-id="${p.id}" data-price="${p.price}">Купить</button>
+        </div>
+      </section>
+
+      <section class="screenshots">
+        <h2>Скриншоты</h2>
+        <div class="gallery">
+          ${p.screenshots.map(src=>`<img src="${src}">`).join('')}
+        </div>
+      </section>
+
+      <section class="requirements">
+        <h2>Системные требования</h2>
+        <ul>
+          ${Object.entries(p.requirements || {})
+                  .map(([k,v])=>`<li><b>${k}:</b> ${v}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="description">
+        <h2>Описание</h2>
+        <p>${p.description}</p>
+      </section>
+    `;
+  });
+</script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

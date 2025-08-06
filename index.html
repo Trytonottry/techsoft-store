@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSoft Store - Магазин ПО и игр</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .cart-item-enter {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        .cart-item-enter-active {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 300ms ease-in;
+        }
+        .cart-item-exit {
+            opacity: 1;
+        }
+        .cart-item-exit-active {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 300ms ease-in;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-laptop-code text-2xl text-primary"></i>
+                <h1 class="text-xl font-bold text-dark">TechSoft Store</h1>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-primary transition">Главная</a>
+                <a href="#software" class="text-gray-600 hover:text-primary transition">Программы</a>
+                <a href="#games" class="text-gray-600 hover:text-primary transition">Игры</a>
+                <a href="#about" class="text-gray-600 hover:text-primary transition">О нас</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition">Контакты</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="cart-btn" class="relative">
+                    <i class="fas fa-shopping-cart text-xl text-gray-600 hover:text-primary transition"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </button>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl text-gray-600"></i>
+                </button>
+                <a href="#" class="hidden md:block bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition">Войти</a>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-2">
+                <a href="#home" class="py-2 text-gray-600 hover:text-primary transition">Главная</a>
+                <a href="#software" class="py-2 text-gray-600 hover:text-primary transition">Программы</a>
+                <a href="#games" class="py-2 text-gray-600 hover:text-primary transition">Игры</a>
+                <a href="#about" class="py-2 text-gray-600 hover:text-primary transition">О нас</a>
+                <a href="#contact" class="py-2 text-gray-600 hover:text-primary transition">Контакты</a>
+                <a href="#" class="py-2 text-gray-600 hover:text-primary transition">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Лучшее ПО и игры для вас</h2>
+                <p class="text-xl mb-6">Откройте для себя нашу коллекцию профессионального программного обеспечения и увлекательных игр</p>
+                <div class="flex space-x-4">
+                    <a href="#software" class="bg-white text-primary px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition">Программы</a>
+                    <a href="#games" class="bg-transparent border-2 border-white px-6 py-3 rounded-md font-medium hover:bg-white hover:text-primary transition">Игры</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://via.placeholder.com/500x350" alt="Программное обеспечение и игры" class="rounded-lg shadow-xl w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark">Популярные товары</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Продукт 1" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-secondary text-white text-xs font-bold px-2 py-1 rounded">Хит</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">PhotoMaster Pro</h3>
+                        <p class="text-gray-600 text-sm mb-3">Профессиональный редактор фотографий</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">2 499 ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="1" data-name="PhotoMaster Pro" data-price="2499">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Продукт 2" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">CodeNinja IDE</h3>
+                        <p class="text-gray-600 text-sm mb-3">Интегрированная среда разработки</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">3 999 ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="2" data-name="CodeNinja IDE" data-price="3999">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Продукт 3" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Скидка</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Cyber Adventure</h3>
+                        <p class="text-gray-600 text-sm mb-3">Захватывающая приключенческая игра</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="font-bold text-primary">1 799  ₽</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">2 499 ₽</span>
+                            </div>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="3" data-name="Cyber Adventure" data-price="1799">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Продукт 4" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">DataGuard Security</h3>
+                        <p class="text-gray-600 text-sm mb-3">Комплексная защита данных</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">4 299  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="4" data-name="DataGuard Security" data-price="4299">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#software" class="inline-block bg-primary hover:bg-indigo-700 text-white px-6 py-3 rounded-md font-medium transition">
+                    Смотреть все продукты
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Section -->
+    <section id="software" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark">Программное обеспечение</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Software 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Программное обеспечение 1" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">VideoStudio Pro</h3>
+                        <p class="text-gray-600 text-sm mb-3">Профессиональный видеоредактор</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">3 299  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="5" data-name="VideoStudio Pro" data-price="3299">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Software 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Программное обеспечение 2" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-secondary text-white text-xs font-bold px-2 py-1 rounded">Новинка</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">WebMaster Suite</h3>
+                        <p class="text-gray-600 text-sm mb-3">Комплекс инструментов для веб-разработки</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">5 499  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="6" data-name="WebMaster Suite" data-price="5499">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Software 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Программное обеспечение 3" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">AudioLab</h3>
+                        <p class="text-gray-600 text-sm mb-3">Студия звукозаписи и обработки</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">2 799  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="7" data-name="AudioLab" data-price="2799">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark">Игры</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Game 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Игра 1" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">Топ</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Space Explorers</h3>
+                        <p class="text-gray-600 text-sm mb-3">Космическая стратегия в реальном времени</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">1 999  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="8" data-name="Space Explorers" data-price="1999">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Игра 2" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Dark Forest</h3>
+                        <p class="text-gray-600 text-sm mb-3">Хоррор-приключение с открытым миром</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">2 499  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="9" data-name="Dark Forest" data-price="2499">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://via.placeholder.com/300x200" alt="Игра 3" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">Мультиплеер</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Racing Legends</h3>
+                        <p class="text-gray-600 text-sm mb-3">Реалистичный симулятор гонок</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">2 199  ₽</span>
+                            <button class="add-to-cart bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm transition" data-id="10" data-name="Racing Legends" data-price="2199">
+                                <i class="fas fa-cart-plus mr-1"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-6 text-dark">О нашем магазине</h2>
+                    <p class="text-gray-600 mb-4">TechSoft Store - это ведущий онлайн-магазин программного обеспечения и игр, где вы можете найти лучшие продукты для работы и развлечений.</p>
+                    <p class="text-gray-600 mb-4">Мы предлагаем только лицензионное ПО и игры от проверенных разработчиков. Все продукты проходят тщательную проверку на безопасность.</p>
+                    <p class="text-gray-600">Наша миссия - сделать технологии доступными для каждого, предлагая качественные продукты по справедливым ценам.</p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://via.placeholder.com/500x350" alt="О нас" class="rounded-lg shadow-xl w-full max-w-md">
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Безопасность</h3>
+                    <p class="text-gray-600">Все продукты проверены на вирусы и вредоносное ПО</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Поддержка</h3>
+                    <p class="text-gray-600">Круглосуточная поддержка клиентов</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Качество</h3>
+                    <p class="text-gray-600">Только лицензионное ПО от проверенных разработчиков</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark">Свяжитесь с нами</h2>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-1">Ваше имя</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-1">Сообщение</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-primary hover:bg-indigo-700 text-white px-6 py-3 rounded-md font-medium transition w-full">
+                            Отправить сообщение
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12">
+                    <h3 class="text-xl font-bold mb-4 text-dark">Контактная информация</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-primary text-xl mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Адрес</h4>
+                                <p class="text-gray-600">г. Москва, ул. Примерная, д. 123</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-primary text-xl mr-4 mt-1">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Телефон</h4>
+                                <p class="text-gray-600">+7 (123) 456-78-90</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-primary text-xl mr-4 mt-1">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-600">info@techsoftstore.ru</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-primary text-xl mr-4 mt-1">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Часы работы</h4>
+                                <p class="text-gray-600">Пн-Пт: 9:00 - 18:00</p>
+                                <p class="text-gray-600">Сб-Вс: выходной</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-2">Мы в соцсетях</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-600 hover:text-primary text-xl"><i class="fab fa-vk"></i></a>
+                            <a href="#" class="text-gray-600 hover:text-primary text-xl"><i class="fab fa-telegram"></i></a>
+                            <a href="#" class="text-gray-600 hover:text-primary text-xl"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="text-gray-600 hover:text-primary text-xl"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">TechSoft Store</h3>
+                    <p class="text-gray-400">Лучший выбор программного обеспечения и игр для ваших нужд.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Категории</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#software" class="text-gray-400 hover:text-white transition">Программы</a></li>
+                        <li><a href="#games" class="text-gray-400 hover:text-white transition">Игры</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Бесплатные</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Со скидкой</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Информация</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">О нас</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Доставка и оплата</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Политика конфиденциальности</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Условия использования</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Подписаться</h4>
+                    <p class="text-gray-400 mb-4">Получайте новости о скидках и новых продуктах</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Ваш email" class="px-4 py-2 rounded-l-md w-full text-dark focus:outline-none">
+                        <button class="bg-primary hover:bg-indigo-700 px-4 py-2 rounded-r-md transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 TechSoft Store. Все права защищены.</p>
+                <div class="flex space-x-4">
+                    <img src="https://via.placeholder.com/40x25" alt="Visa" class="h-6">
+                    <img src="https://via.placeholder.com/40x25" alt="MasterCard" class="h-6">
+                    <img src="https://via.placeholder.com/40x25" alt="МИР" class="h-6">
+                    <img src="https://yookassa.ru/static/img/logo/yoomoney/yoomoney_white.svg" alt="ЮMoney" class="h-6">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+        <div class="p-4">
+            <div class="flex justify-between items-center border-b pb-4 mb-4">
+                <h3 class="text-xl font-bold">Корзина</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="mb-4">
+                <!-- Cart items will be added here dynamically -->
+                <div class="text-center py-8 text-gray-500" id="empty-cart-message">
+                    <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                    <p>Ваша корзина пуста</p>
+                </div>
+            </div>
+            
+            <div class="border-t pt-4">
+                <div class="flex justify-between mb-2">
+                    <span class="font-medium">Итого:</span>
+                    <span id="cart-total" class="font-bold">0 ₽</span>
+                </div>
+                
+                <button id="checkout-btn" class="w-full bg-primary hover:bg-indigo-700 text-white py-3 rounded-md font-medium transition mb-4">
+                    Оформить заказ
+                </button>
+                
+                <div id="yookassa-widget" class="hidden">
+                    <!-- ЮКасса виджет будет вставлен сюда -->
+                    <div class="text-center py-4">
+                        <div class="animate-pulse flex space-x-4 items-center justify-center mb-4">
+                            <div class="h-8 w-8 bg-primary rounded-full"></div>
+                            <div class="h-8 w-8 bg-primary rounded-full"></div>
+                            <div class="h-8 w-8 bg-primary rounded-full"></div>
+                        </div>
+                        <p class="text-sm text-gray-600">Перенаправление на безопасную страницу оплаты...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cart functionality
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('overlay');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const yookassaWidget = document.getElementById('yookassa-widget');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Update cart UI
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            totalItems > 0 ? cartCount.classList.remove('hidden') : cartCount.classList.add('hidden');
+
+            // Update cart items
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartTotal.textContent = '0 ₽';
+                return;
+            }
+            
+            emptyCartMessage.classList.add('hidden');
+            
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                totalPrice += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'flex justify-between items-center py-3 border-b';
+                cartItem.innerHTML = `
+                    <div class="flex-1">
+                        <h4 class="font-medium">${item.name}</h4>
+                        <p class="text-sm text-gray-600">${item.price}  ₽ × ${item.quantity}</p>
+                    </div>
+                    <div class="flex items-center">
+                        <button class="decrease-item text-gray-500 hover:text-primary px-2" data-id="${item.id}">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button class="increase-item text-gray-500 hover:text-primary px-2" data-id="${item.id}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="remove-item text-gray-500 hover:text-red-500 ml-4" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `${totalPrice} ₽`;
+        }
+
+        // Add to cart
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.dataset.id;
+                const name = button.dataset.name;
+                const price = parseInt(button.dataset.price);
+                
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        quantity: 1
+                    });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+                
+                // Show cart sidebar if it's hidden
+                if (cartSidebar.classList.contains('translate-x-full')) {
+                    cartSidebar.classList.remove('translate-x-full');
+                    overlay.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Cart sidebar toggle
+        cartBtn.addEventListener('click', () => {
+            cartSidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        closeCartBtn.addEventListener('click', () => {
+            cartSidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+            yookassaWidget.classList.add('hidden');
+            checkoutBtn.classList.remove('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            cartSidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+            yookassaWidget.classList.add('hidden');
+            checkoutBtn.classList.remove('hidden');
+        });
+
+        // Handle cart item quantity changes
+        document.addEventListener('click', function(e) {
+            // Decrease item quantity
+            if (e.target.classList.contains('decrease-item') || e.target.closest('.decrease-item')) {
+                const button = e.target.classList.contains('decrease-item') ? e.target : e.target.closest('.decrease-item');
+                const id = button.dataset.id;
+                
+                const item = cart.find(item => item.id === id);
+                if (item.quantity > 1) {
+                    item.quantity -= 1;
+                } else {
+                    cart = cart.filter(item => item.id !== id);
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+            
+            // Increase item quantity
+            if (e.target.classList.contains('increase-item') || e.target.closest('.increase-item')) {
+                const button = e.target.classList.contains('increase-item') ? e.target : e.target.closest('.increase-item');
+                const id = button.dataset.id;
+                
+                const item = cart.find(item => item.id === id);
+                item.quantity += 1;
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+            
+            // Remove item
+            if (e.target.classList.contains('remove-item') || e.target.closest('.remove-item')) {
+                const button = e.target.classList.contains('remove-item') ? e.target : e.target.closest('.remove-item');
+                const id = button.dataset.id;
+                
+                cart = cart.filter(item => item.id !== id);
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+        });
+
+        // Checkout with YooKassa
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            
+            // Calculate total amount
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // In a real implementation, you would make an AJAX request to your server
+            // to create a payment with YooKassa API and get a payment URL
+            // Here's a simulation of that process
+            
+            checkoutBtn.classList.add('hidden');
+            yookassaWidget.classList.remove('hidden');
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real implementation, you would redirect to the YooKassa payment page
+                // window.location.href = payment.confirmation.confirmation_url;
+                
+                // For demo purposes, we'll simulate a successful payment
+                alert(`Оплата на сумму ${totalAmount}  ₽ прошла успешно!`);
+                
+                // Clear cart after successful payment
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+                
+                yookassaWidget.classList.add('hidden');
+                checkoutBtn.classList.remove('hidden');
+                
+                // Close cart after 2 seconds
+                setTimeout(() => {
+                    cartSidebar.classList.add('translate-x-full');
+                    overlay.classList.add('hidden');
+                }, 2000);
+            }, 2000);
+        });
+
+        // Initialize cart UI
+        updateCartUI();
+    </script>
+</body>
+</html>

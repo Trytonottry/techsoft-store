@@ -1,0 +1,34 @@
+[
+  {
+    "id": "myapp-pro",
+    "name": "MyApp Pro 2025",
+    "price": 1990,
+    "type": "soft",
+    "os": ["win", "mac", "linux"],
+    "genre": "productivity",
+    "short": "Интеллектуальный редактор кода с AI",
+    "description": "Полное описание...",
+    "hero": "img/myapp-hero.jpg",
+    "screenshots": ["img/ss1.jpg", "img/ss2.jpg"],
+    "download": "files/myapp-pro.zip",
+    "requirements": {
+      "win": "Windows 10+",
+      "mac": "macOS 12+",
+      "linux": "Ubuntu 20.04+",
+      "ram": "4 GB"
+    }
+  },
+  {
+    "id": "space-rush",
+    "name": "Space Rush 3D",
+    "price": 899,
+    "type": "game",
+    "genre": "arcade",
+    "os": ["win"],
+    "short": "Динамичный космический шутер",
+    "description": "...",
+    "hero": "img/space-rush.jpg",
+    "screenshots": ["img/sr1.jpg", "img/sr2.jpg"],
+    "download": "files/space-rush.zip"
+  }
+]
